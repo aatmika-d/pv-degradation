@@ -1,0 +1,23 @@
+api_keys:
+  nrel: "C4kcmy8CCH4Db2ST4hv5QzZ3TMTwaFcYn9k706QN"
+  email: "manishaatmika@gmail.com"
+location:
+  name: "Gwalior, MP"
+  lat: 26.22
+  lon: 78.18
+  timezone: "Asia/Kolkata"
+
+model:
+  image_embed_dim: 256
+  weather_embed_dim: 128
+  sensor_embed_dim: 64
+  fusion_dim: 256
+  dropout: 0.3
+  prediction_horizon_years: 10
+
+training:
+  batch_size: 8
+  epochs: 20
+  lr: 0.0001
+  val_split: 0.2
+  seed: 42

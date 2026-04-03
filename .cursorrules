@@ -1,0 +1,17 @@
+This is a research thesis project on multimodal solar PV degradation prediction.
+
+Stack: Python 3.11, PyTorch, timm, pvdeg, pvlib, wandb, pandas, scikit-learn.
+
+Architecture:
+- Three input branches: CNN image encoder (EfficientNet-B2 via timm), LSTM weather encoder, MLP sensor encoder
+- PVDeg physics features (UV dose, module temperature, moisture RH) fed into weather branch
+- Cross-modal attention fusion layer
+- Temporal regression output head with Monte Carlo dropout for uncertainty
+- Output: degradation % curve over time with confidence band
+
+Coding conventions:
+- All config loaded from configs/config.yaml, never hardcoded
+- Use wandb for all experiment logging
+- Every model component is a separate nn.Module in src/models/
+- Type hints on all functions
+- Docstrings on every class explaining the physical motivation
